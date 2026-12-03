@@ -1,0 +1,207 @@
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #f4f0e6;
+    color: #1a1a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+}
+
+h1 {
+    max-width: 480px;
+    margin: 10px auto 0;
+    padding: 10px 0;
+    border-top: 6px double #1a1a1a;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.rubrika {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #c8102e;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.podnaslov {
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    background: #c8102e;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 10px;
+    border: 2px solid #1a1a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+}
+
+#lista-igraca {
+    max-width: 320px;
+    margin: 20px auto;
+    padding: 0;
+    list-style: none;
+}
+
+#lista-igraca li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px;
+    border-bottom: 1px solid #1a1a1a;
+    cursor: pointer;
+    align-items: center;
+    gap: 12px;
+}
+
+.praznina {
+    display: inline-block;
+    width: 120px;
+    border-bottom: 3px solid #c8102e;
+}
+
+#lista-ponuda {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+#lista-ponuda li {
+    padding: 12px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.2rem;
+}
+
+#lista-igraca li span:first-child {
+    flex: 1;
+    text-align: left;
+}
+
+.malo-dugme {
+    margin: 0;
+    padding: 4px 10px;
+    background: #1a1a1a;
+    font-size: 0.8rem;
+}
+
+.zamrznut {
+    opacity: 0.4;
+}
+
+#lista-ponuda strong {
+    color: #c8102e;
+}
+
+.ponuda {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 12px auto 0;
+    background: #1a1a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+#prava-vest {
+    max-width: 560px;
+    margin: 10px auto;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1.3;
+}
+
+#prava-vest strong {
+    color: #c8102e;
+}
+
+#lista-glasova {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+#lista-glasova li {
+    padding: 8px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.opis {
+    display: block;
+    font-size: 0.9rem;
+}
+
+#lista-igraca .urednik {
+    color: #c8102e;
+    font-weight: bold;
+    cursor: default;
+}
+
+#bodovi-runde {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+#bodovi-runde li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.datum {
+    display: flex;
+    justify-content: space-between;
+    max-width: 480px;
+    margin: 0 auto 20px;
+    padding: 6px 0;
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 6px double #1a1a1a;
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+h2,
+h3 {
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+#naslov-runde,
+#naslov-pisanje {
+    max-width: 560px;
+    margin: 20px auto;
+    font-size: 1.8rem;
+    line-height: 1.25;
+}

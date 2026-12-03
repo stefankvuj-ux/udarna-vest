@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udarna vest</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="pocetni">
+        <p class="rubrika">Ekskluzivno</p>
+        <h1>Udarna vest</h1>
+        <p class="datum">
+            <span id="datum"></span>
+            <span>Cena: Jedna laž</span>
+        </p>
+        <button id="nova-igra">Nova igra</button>
+    </section>
+
+    <section id="igraci" hidden>
+        <h2>Igrači</h2>
+        <form id="novi-igrac">
+            <input id="ime-igraca" placeholder="Ime igrača" required>
+            <button>Dodajte</button>
+        </form>
+        <ul id="lista-igraca"></ul>
+        <button id="pocni">Počnite rundu</button>
+        <button id="ponisti-bodove">Poništite bodove</button>
+        <button id="nazad">Nazad</button>
+    </section>
+
+    <section id="runda" hidden>
+        <p class="rubrika">Udarna vest</p>
+        <h2 id="naslov-runde"></h2>
+        <button id="kreni">Dalje</button>
+    </section>
+
+    <section id="predaja" hidden>
+        <p>Telefon dobija</p>
+        <h2 id="ime-na-redu"></h2>
+        <button id="preuzmi">Preuzimam</button>
+    </section>
+
+    <section id="pisanje" hidden>
+        <h2 id="naslov-pisanje"></h2>
+        <form id="forma-laz">
+            <input id="laz" placeholder="Tvoj lažni kraj" autocomplete="off" required>
+            <button>Pošaljite</button>
+        </form>
+    </section>
+
+    <section id="ponude" hidden>
+        <h2>Koja je vest prava?</h2>
+        <ul id="lista-ponuda"></ul>
+        <button id="glasaj">Glasanje</button>
+    </section>
+
+    <section id="glasanje" hidden>
+        <p>Glasa</p>
+        <h2 id="ime-glasaca"></h2>
+        <p>Koja je vest prava?</p>
+        <div id="dugmad-za-glas"></div>
+    </section>
+
+    <section id="otkrivanje" hidden>
+        <p class="rubrika">Istina je</p>
+        <p id="prava-vest"></p>
+        <p id="izvor-vesti" class="opis"></p>
+        <ul id="lista-glasova"></ul>
+        <h3>Bodovi u ovoj rundi</h3>
+        <ul id="bodovi-runde"></ul>
+        <button id="kraj-runde">Kraj runde</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

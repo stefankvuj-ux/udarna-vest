@@ -2,29 +2,30 @@ let igraci = JSON.parse(localStorage.getItem("udarna-vest-igraci")) || [];
 
 let bodoviUrednika = Number(localStorage.getItem("udarna-vest-urednik")) || 0;
 
-const NASLOVI = [
-    {
-        naslov: "Mačka iz Novog Sada naučila da _____",
-        istina: "otvara frižider",
-        mamac: "pušta vodu u WC-u",
-        izvor: "Probni naslov",
-        kljucne: ["frižider*", "hladnjak*"]
-    },
-    {
-        naslov: "Studenti iz Kragujevca ispit polagali u _____",
-        istina: "gradskom autobusu",
-        mamac: "čamcu na jezeru",
-        izvor: "Probni naslov",
-        kljucne: ["autobus*", "bus*", "minibus*", "prevoz*", "gsp"]
-    },
-    {
-        naslov: "Baka iz Kikinde uzgajila _____ od 12 kilograma",
-        istina: "krompir",
-        mamac: "tikvicu",
-        izvor: "Probni naslov",
-        kljucne: ["krompir*", "krumpir*"]
+let odigrani = JSON.parse(localStorage.getItem("udarna-vest-odigrani")) || [];
+
+function pomeri(tekst, korak) {
+    let rezultat = "";
+    for (const znak of tekst) {
+        rezultat += String.fromCodePoint(znak.codePointAt(0) + korak);
     }
-];
+    return rezultat;
+}
+
+const NASLOVI = [];
+for (const red of pomeri(SIFROVANI_NASLOVI, -1).split("\n")) {
+    const delovi = red.split("|");
+    if (delovi.length < 5) {
+        continue;
+    }
+    NASLOVI.push({
+        naslov: delovi[0].trim(),
+        istina: delovi[1].trim(),
+        mamac: delovi[2].trim(),
+        izvor: delovi[3].trim(),
+        kljucne: delovi[4].split(",")
+    });
+}
 
 let ucesnici = [];
 let naRedu = 0;
@@ -52,6 +53,7 @@ document.getElementById("nazad").addEventListener("click", function () {
 function sacuvaj () {
     localStorage.setItem("udarna-vest-igraci", JSON.stringify(igraci));
     localStorage.setItem("udarna-vest-urednik", bodoviUrednika);
+    localStorage.setItem("udarna-vest-odigrani", JSON.stringify(odigrani));
 }
 
 function prikaziIgrace() {
@@ -127,7 +129,7 @@ document.getElementById("ponisti-bodove").addEventListener("click", function () 
 prikaziIgrace();
 
 function prikaziNaslov(element) {
-    element.innerHTML = trenutni.naslov.replace("_____", '<span class="praznina"></span>');
+    element.innerHTML = trenutni.naslov.replace("___", '<span class="praznina"></span>');
 }
 
 function predajTelefon() {
@@ -150,7 +152,7 @@ function prikaziPonude() {
     ponude.push({ tekst: trenutni.mamac, mamac: true });
     promesaj(ponude);
 
-    const delovi = trenutni.naslov.split("_____");
+    const delovi = trenutni.naslov.split("___");
     const lista = document.getElementById("lista-ponuda");
     lista.innerHTML = "";
     for (const ponuda of ponude) {
@@ -172,7 +174,18 @@ document.getElementById("pocni").addEventListener("click", function () {
         return;
     }
     promesaj(ucesnici);
-    trenutni = NASLOVI[Math.floor(Math.random() * NASLOVI.length)];
+    let neodigrani = NASLOVI.filter(function (n) {
+        return !odigrani.includes(n.naslov);
+    });
+    if (neodigrani.length === 0) {
+        if (!confirm("U ovom trenutku nema više naslova. Da li da krenu ispočetka?")) {
+            return;
+        }
+        odigrani = [];
+        neodigrani = NASLOVI.slice();
+    }
+    trenutni = neodigrani[Math.floor(Math.random() * neodigrani.length)];
+
     lazi = [];
     glasovi = [];
     faza = "pisanje";
@@ -297,7 +310,7 @@ function bodoviURundi(igrac) {
 }
 
 function prikaziOtkrivanje() {
-    const delovi = trenutni.naslov.split("_____");
+    const delovi = trenutni.naslov.split("___");
     const pravi = document.createElement("strong");
     pravi.textContent = zaIspis(trenutni.istina);
     document.getElementById("prava-vest").replaceChildren(delovi[0], pravi, delovi[1]);
@@ -368,6 +381,7 @@ function prikaziOtkrivanje() {
         red.append(ime, broj);
         tabela.appendChild(red);
     }
+    odigrani.push(trenutni.naslov);
     sacuvaj();
     prikaziIgrace();
     prikaziEkran("otkrivanje");
